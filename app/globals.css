@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 导入圆体字体 */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* CSS变量定义 - 共同记忆颜色主题 */
+:root {
+  /* 糖果系主色 */
+  --candy-pink: #FFB6D9;
+  --candy-blue: #B4E4FF;
+  --candy-purple: #D8B4FF;
+  --candy-yellow: #FFFACD;
+  
+  /* 共同记忆颜色 */
+  --sea-salt-green: #98D8C8;  /* 第一次约会穿的海盐绿 */
+  --cream-yellow: #FFF8DC;    /* 她最喜欢的奶油黄 */
+  --love-red: #FF69B4;        /* 爱心红 */
+  
+  /* 玻璃拟态效果 */
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.18);
+}
+
+/* 全局字体设置 */
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* 手写感标题字体 */
+.handwritten {
+  font-family: 'Poppins', cursive;
+  font-weight: 300;
+}
+
+/* 熊猫眨眼动画 */
+@keyframes panda-blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+/* 爱心跳动动画 */
+@keyframes heart-beat {
+  0%, 20%, 40%, 60%, 80%, 100% { transform: scale(1) rotate(0deg); }
+  10% { transform: scale(1.1) rotate(-5deg); }
+  30% { transform: scale(1.1) rotate(5deg); }
+  50% { transform: scale(1.15) rotate(-5deg); }
+  70% { transform: scale(1.1) rotate(5deg); }
+}
+
+/* 卡片轻微晃动动画 */
+@keyframes card-shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-5px) rotate(-1deg); }
+  75% { transform: translateX(5px) rotate(1deg); }
+}
+
+/* 背景泡泡上浮动画 */
+@keyframes bubble-float {
+  0% { 
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% { 
+    transform: translateY(-10vh) scale(1);
+    opacity: 0;
+  }
+}
+
+/* 倒计时呼吸动画 */
+@keyframes countdown-breathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+/* 玻璃拟态按钮效果 */
+.glass-button {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 
+    0 8px 32px rgba(31, 38, 135, 0.37),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* 发光按钮效果 */
+.glow-button {
+  box-shadow: 
+    0 0 20px var(--love-red),
+    0 0 40px var(--love-red),
+    0 0 60px var(--love-red);
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { 
+    box-shadow: 
+      0 0 20px var(--love-red),
+      0 0 40px var(--love-red),
+      0 0 60px var(--love-red);
+  }
+  50% { 
+    box-shadow: 
+      0 0 30px var(--love-red),
+      0 0 50px var(--love-red),
+      0 0 70px var(--love-red);
+  }
+}
+
+/* 背景泡泡 */
+.background-bubbles::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 80%, var(--candy-pink) 2px, transparent 2px),
+    radial-gradient(circle at 80% 20%, var(--candy-blue) 2px, transparent 2px),
+    radial-gradient(circle at 40% 40%, var(--candy-purple) 1px, transparent 1px);
+  background-size: 100px 100px, 120px 120px, 80px 80px;
+  animation: bubble-float 8s infinite linear;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* 动画类 */
+.panda-blink {
+  animation: panda-blink 3s infinite;
+}
+
+.heart-beat {
+  animation: heart-beat 1.5s infinite;
+}
+
+.card-shake {
+  animation: card-shake 0.6s ease-in-out;
+}
+
+.countdown-breathe {
+  animation: countdown-breathe 1s infinite;
+} 
