@@ -514,15 +514,6 @@ video {
 .inset-0 {
   inset: 0px;
 }
-.-top-2 {
-  top: -0.5rem;
-}
-.left-1\/2 {
-  left: 50%;
-}
-.top-36 {
-  top: 9rem;
-}
 .right-2 {
   right: 0.5rem;
 }
@@ -572,10 +563,6 @@ video {
 }
 .max-w-md {
   max-width: 28rem;
-}
-.-translate-x-1\/2 {
-  --tw-translate-x: -50%;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 .transform {
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
